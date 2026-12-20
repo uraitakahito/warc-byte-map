@@ -1,4 +1,4 @@
-export { base16, base32, digestChecks, digestMatches, parseLabelledDigest, type DigestCheck, type LabelledDigest } from "./digest.ts";
+export { base16, base32, digestChecks, digestMatches, encodeLike, parseLabelledDigest, writtenInBase16, type DigestCheck, type LabelledDigest } from "./digest.ts";
 export { fieldText, fieldsNamed, lastField } from "./fields.ts";
 export { deepestAt, findPart, partTree, type PartKind, type PartNode } from "./parts.ts";
 export { mapWarc } from "./record.ts";

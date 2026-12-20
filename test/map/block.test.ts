@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { base16, base32, digestChecks, digestMatches, parseLabelledDigest } from "../../src/map/digest.ts";
+import { base16, base32, digestChecks, digestMatches, encodeLike, parseLabelledDigest, writtenInBase16 } from "../../src/map/digest.ts";
 import { mapWarc } from "../../src/map/record.ts";
 import type { Payload } from "../../src/map/types.ts";
 import { BLOCK_LENGTH, buildWarc, withoutProblems, type HttpSpec, type LineSpec, type RecordSpec } from "../support/build-warc.ts";
@@ -104,6 +104,25 @@ describe("digest", () => {
   it("base32 は RFC 4648 の例と同じ（= の埋めは付けない）", () => {
     const vectors = ["", "f", "fo", "foo", "foob", "fooba", "foobar"];
     expect(vectors.map((v) => base32(new TextEncoder().encode(v)))).toEqual(["", "MY", "MZXQ", "MZXW6", "MZXW6YQ", "MZXW6YTB", "MZXW6YTBOI"]);
+  });
+
+  it("欄が base16 で書かれているかを、算法の hash の長さで見分ける", () => {
+    const hash = createHash("sha256").update("x").digest();
+    expect(writtenInBase16("sha256", base16(hash))).toBe(true);
+    expect(writtenInBase16("sha-256", base16(hash).toUpperCase())).toBe(true);
+    expect(writtenInBase16("sha256", base32(hash))).toBe(false);
+    // sha1 の base32 は 32 字で、md5 の base16 と同じ長さ。算法で決めるので取り違えない
+    const sha1 = createHash("sha1").update("x").digest();
+    expect(writtenInBase16("sha1", base32(sha1))).toBe(false);
+    expect(writtenInBase16("sha1", base16(sha1))).toBe(true);
+    expect(writtenInBase16("whirlpool", base16(hash))).toBe(false);
+  });
+
+  it("計算した hash を、欄の値と同じ書き方で書く（不一致を目で比べるため）", () => {
+    const hash = createHash("sha256").update("x").digest();
+    const other = createHash("sha256").update("y").digest();
+    expect(encodeLike("sha256", base16(other), hash)).toBe(base16(hash));
+    expect(encodeLike("sha256", base32(other), hash)).toBe(base32(hash));
   });
 
   it("欄の値を算法と値に分け、形が違えば undefined", () => {
