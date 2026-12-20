@@ -51,10 +51,10 @@ If the record has a `WARC-Block-Digest` or `WARC-Payload-Digest` field, the card
 |---|---|
 | **Matches ✓** | The computed hash equals the field. |
 | **Matches when computed over the entity as transferred (chunked)** | The field holds the hash of the chunked bytes as they were sent, not of the payload. |
-| **Does not match. Computed …** ✗ | Neither reading matches. The screen shows the computed hash. |
+| **Does not match. Computed …** ✗ | Neither reading matches. The screen shows the computed hash, written the way the field is (hexadecimal for base16, base32 otherwise). |
 | **This algorithm is not available in WebCrypto** | The hash cannot be computed in the browser, for example MD5. |
 
-**Reproduce** gives a shell command that computes the same hash outside the browser, for a digest that covers a single range. Run it in the directory of the file.
+**Reproduce** gives a shell command that computes the same hash outside the browser, for a digest that covers a single range. It prints the hash the way the field is written. Run it in the directory of the file.
 
 ## Related records
 

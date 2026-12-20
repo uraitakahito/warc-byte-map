@@ -5,15 +5,16 @@
  * （hash.ts）ので、その URL がそのまま link になる。
  */
 import {
-  base32,
   digestChecks,
   digestMatches,
+  encodeLike,
   fieldText,
   gunzipMembers,
   isGzip,
   lastField,
   mapWarc,
   relationsOf,
+  writtenInBase16,
   type DigestCheck,
   type Inflated,
   type MemberMap,
@@ -360,12 +361,16 @@ const treeItem = (bytes: Uint8Array, record: RecordMap, node: PartNode, rows: Ma
 
 /**
  * 1 つの範囲の hash を、手元の shell で計算し直す 1 行。位置は解いた流れの中の位置なので、
- * .warc.gz なら先に gzip -dc で解く（gzip は member をつないだ file も最後まで解く）。
+ * .warc.gz なら先に gzip -dc で解く（gzip は member をつないだ file も最後まで解く）。hash は欄の値と同じ書き方
+ * （base16 なら 16 進、ほかは base32）で出す。
  */
-const reproduceLine = (span: Span, algorithm: string, fileName: string, gzip: boolean): HTMLElement => {
+const reproduceLine = (span: Span, algorithm: string, value: string, fileName: string, gzip: boolean): HTMLElement => {
   const file = `'${fileName.replaceAll("'", "'\\''")}'`;
   const from = gzip ? `gzip -dc ${file} | tail -c +${String(span.start + 1)}` : `tail -c +${String(span.start + 1)} ${file}`;
-  const python = `python3 -c 'import sys,hashlib,base64;print(base64.b32encode(hashlib.new("${algorithm.replace("-", "")}",sys.stdin.buffer.read()).digest()).decode())'`;
+  const hash = `hashlib.new("${algorithm.replace("-", "")}",sys.stdin.buffer.read())`;
+  const python = writtenInBase16(algorithm, value)
+    ? `python3 -c 'import sys,hashlib;print(${hash}.hexdigest())'`
+    : `python3 -c 'import sys,hashlib,base64;print(base64.b32encode(${hash}.digest()).decode())'`;
   const command = `${from} | head -c ${String(length(span))} | ${python}`;
   return el("div", { class: "repro" }, el("span", {}, tr(UI.reproduce)), el("code", {}, command));
 };
@@ -381,7 +386,7 @@ const digestVerdict = async (bytes: Uint8Array, check: DigestCheck): Promise<[st
   if (digestMatches(hash, check.declared.value)) return [`${tr(UI.match)} ✓`, "ok"];
   const raw = check.alternative === undefined ? undefined : await digestOf(check.declared.algorithm, bytes, check.alternative);
   if (raw !== undefined && digestMatches(raw, check.declared.value)) return [tr(UI.matchRaw), "warn"];
-  return [`${tr(UI.mismatch)} ${base32(hash)} ✗`, "bad"];
+  return [`${tr(UI.mismatch)} ${encodeLike(check.declared.algorithm, check.declared.value, hash)} ✗`, "bad"];
 };
 
 const digestRow = (bytes: Uint8Array, check: DigestCheck, fileName: string): HTMLElement => {
@@ -404,7 +409,7 @@ const digestRow = (bytes: Uint8Array, check: DigestCheck, fileName: string): HTM
   );
   const [only] = check.spans;
   if (check.spans.length === 1 && only !== undefined && check.declared !== undefined) {
-    row.append(reproduceLine(only, check.declared.algorithm, fileName, loaded?.gzip !== undefined));
+    row.append(reproduceLine(only, check.declared.algorithm, check.declared.value, fileName, loaded?.gzip !== undefined));
   }
   digestVerdict(bytes, check).then(
     ([message, tone]) => {
