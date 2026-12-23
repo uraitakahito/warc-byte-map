@@ -3,7 +3,7 @@ name: pages
 # viewer（site/）と docs（docs-site/）を、1 つの artifact にして GitHub Pages に出す。
 # deploy はサイト全体を置き換えるので、workflow を分けず、dist-site の下に両方を建てる。
 #
-# 版のタグ（v*）の push のときだけ。公開の頁は出した版と 1 対 1 にする（main には、まだ
+# 版のタグ（v*）の push のときだけ。公開のページは出した版と 1 対 1 にする（main には、まだ
 # 出していない変更も載る）。環境 github-pages は、v* のタグからの deployment だけを許す
 # （repo の設定。main や枝から走らせても、環境の規則で断られる）。
 # 出し直すときは: gh workflow run pages.yml --ref vX.Y.Z
@@ -13,7 +13,7 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
-# 出す途中で切らない。出しかけの頁は、待つより悪い。
+# 出す途中で切らない。出しかけのページは、待つより悪い。
 concurrency:
   group: pages
   cancel-in-progress: false

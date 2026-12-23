@@ -1,11 +1,11 @@
 /**
- * 用語の表（src/viewer/terms.ts）の行き先が、fork の公開の頁に在るかを確かめる。
+ * 用語の表（src/viewer/terms.ts）の行き先が、fork の公開のページに在るかを確かめる。
  *
- * - id: 頁の見出しに、その id が在るか
- * - 番号: 頁が CSS の counter で振る表示の番号（h1 → 3、h2 → 3.1、h3 → 3.1.1）を数え直し、
+ * - id: ページの見出しに、その id が在るか
+ * - 番号: ページが CSS の counter で振る表示の番号（h1 → 3、h2 → 3.1、h3 → 3.1.1）を数え直し、
  *   表に書いた番号と同じか（HTML に番号の文字は無いので、見出しを前から数える）
  *
- * 外の頁を読むので CI では走らせない。fork の頁を変えた後と、表を直した後に手元で回す。
+ * 外のページを読むので CI では走らせない。fork のページを変えた後と、表を直した後に手元で回す。
  *   pnpm run check:spec-anchors
  */
 import { FIELD_SECTIONS, HTTP_SECTIONS, PAYLOAD_SECTION, SPEC_PAGE, TERMS, type Section } from "../src/viewer/terms.ts";
@@ -37,8 +37,8 @@ const sections: Section[] = [
 ];
 const problems = [...new Map(sections.map((s) => [`${s.anchor} ${s.number}`, s])).values()].flatMap((s) => {
   const shown = numbers.get(s.anchor);
-  if (shown === undefined) return [`#${s.anchor} が頁に無い`];
-  return shown === s.number ? [] : [`#${s.anchor} の番号は頁では ${shown}、表では ${s.number}`];
+  if (shown === undefined) return [`#${s.anchor} がページに無い`];
+  return shown === s.number ? [] : [`#${s.anchor} の番号はページでは ${shown}、表では ${s.number}`];
 });
 
 console.log(`${SPEC_PAGE}: 見出し ${String(numbers.size)} 個・表の行き先 ${String(new Set(sections.map((s) => s.anchor)).size)} 個`);

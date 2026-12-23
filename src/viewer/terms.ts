@@ -1,9 +1,9 @@
 /**
- * 画面の言葉と、仕様の頁への行き先。
+ * 画面の言葉と、仕様のページへの行き先。
  *
  * 説明は自分の言葉で書き、仕様の本文は写さない（本文を使ってよい範囲が決まっていないため）。
- * 行き先は fork の注釈つき WARC 1.1 の頁の見出しの id で、番号はその頁が CSS で振る表示の番号。
- * id は推さずに公開の頁から写した（2026-11-05）。見出しが変われば、ここも直す。
+ * 行き先は fork の注釈つき WARC 1.1 のページの見出しの id で、番号はそのページが CSS で振る表示の番号。
+ * id は推さずに公開のページから写した（2026-11-05）。見出しが変われば、ここも直す。
  */
 import type { PartKind } from "../map/parts.ts";
 import type { ProblemCode } from "../map/types.ts";
@@ -13,7 +13,7 @@ export type Lang = "ja" | "en";
 export const SPEC_PAGE = "https://uraitakahito.github.io/warc-specifications/specifications/warc-format/warc-1.1-annotated/";
 
 export interface Section {
-  /** fork の頁に出る番号（3.1.1 など）。 */
+  /** fork のページに出る番号（3.1.1 など）。 */
   readonly number: string;
   readonly anchor: string;
 }

@@ -18,7 +18,7 @@
      * Modules
      * https://www.typescriptlang.org/tsconfig/#Modules_6244
      *
-     * tsc は何も吐かない（検査だけ）。頁は Vite が、試験は Vitest が、scripts/ は Node の
+     * tsc は何も吐かない（検査だけ）。ページは Vite が、試験は Vitest が、scripts/ は Node の
      * type stripping が、それぞれ .ts をそのまま読む。だから import は `.ts` まで書き
      * （allowImportingTsExtensions）、型だけの import は `import type` と書く
      * （verbatimModuleSyntax。Node は型を消すだけで、import の行き先を書き換えない）。
