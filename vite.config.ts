@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-// 頁の根は site/。GitHub Pages の project site は /warc-byte-map/ の下に出るので、base もそこ。
+// ページの根は site/。GitHub Pages の project site は /warc-byte-map/ の下に出るので、base もそこ。
 // 手元のポートは既定の 5173 を避けて 5291 に固める。塞がっていたら、別のポートへ逃げずに落ちる
 // （同じ機械でほかのセッションが動かす Vite と、黙って入れ替わらないように）。
 const config = defineConfig({

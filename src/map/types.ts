@@ -60,7 +60,7 @@ export type ProblemCode =
   | "lf-line-ending"
   /** 欄として読めない行が在る。 */
   | "bad-field-line"
-  /** 値が次の行へ折り返されている。§4 の文法では合法で、注釈つきの頁の注は書かないよう勧める。 */
+  /** 値が次の行へ折り返されている。§4 の文法では合法で、注釈つきのページの注は書かないよう勧める。 */
   | "folded-line"
   /** Content-Length の欄が無い。span は header。 */
   | "content-length-missing"

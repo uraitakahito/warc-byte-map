@@ -1,5 +1,5 @@
 /**
- * viewer の頁。WARC を読み手（src/map/）で地図にし、record の一覧・部分の木・hex を描く。
+ * viewer のページ。WARC を読み手（src/map/）で地図にし、record の一覧・部分の木・hex を描く。
  *
  * 部分の木の行と hex の octet は互いに強調し合う。いま見ている物は URL の hash に書く
  * （hash.ts）ので、その URL がそのまま link になる。
@@ -40,7 +40,7 @@ import {
 
 /** 開ける file の上限。読み手は 100 MiB を 0.2 秒で読む（2026-11-05 に測った）ので、決めるのはメモリ。 */
 const MAX_BYTES = 256 * 1024 * 1024;
-/** 一覧に並べる record の上限。行を全部作ると、大きな file で頁が重くなる。 */
+/** 一覧に並べる record の上限。行を全部作ると、大きな file でページが重くなる。 */
 const MAX_LISTED = 5000;
 const PRIMER = "https://uraitakahito.github.io/warc-specifications/primers/web-archive-formats/";
 const EXAMPLE = `${PRIMER}hello-world.warc`;
@@ -55,7 +55,7 @@ const UI = {
   tagline: { ja: "WARC の仕様の用語が、file のどの byte を指すかを見る", en: "See which bytes of a WARC file each term of the specification refers to" },
   example: { ja: "例を開く: hello-world.warc", en: "Open the example: hello-world.warc" },
   exampleNote: {
-    ja: "IIPC の primer の例（WARC/1.0・6 つの record）。fork の頁から読む。",
+    ja: "IIPC の primer の例（WARC/1.0・6 つの record）。fork のページから読む。",
     en: "The example from the IIPC primer (WARC/1.0, six records), read from the fork's site.",
   },
   exampleTypes: { ja: "例を開く: types.warc（8 つの type）", en: "Open the example: types.warc (all eight types)" },
@@ -68,7 +68,7 @@ const UI = {
   notInFile: { ja: "この file に無い", en: "Not in this file" },
   pointedBy: { ja: "ここを指す record", en: "Pointed to by" },
   openFile: { ja: "手元の WARC を開く（.warc・.warc.gz）", en: "Open a local WARC (.warc, .warc.gz)" },
-  dropHint: { ja: "file をこの頁に落としても開ける。手元の file は送られない。", en: "You can also drop a file on this page. Local files are not uploaded." },
+  dropHint: { ja: "file をこのページに落としても開ける。手元の file は送られない。", en: "You can also drop a file on this page. Local files are not uploaded." },
   loading: { ja: "読んでいる…", en: "Loading…" },
   tooLarge: { ja: "大きすぎる（256 MiB まで）。", en: "Too large (up to 256 MiB)." },
   gzipBroken: { ja: "gzip の member を解けなかった", en: "Could not inflate a gzip member" },
@@ -206,7 +206,7 @@ const markRow = (which: "hover" | "sel", id: string | undefined): void => {
 
 /**
  * hex の pane を、offset の octet が見える所まで送る。pane が自分で送れるとき（3 列）だけ動かし、
- * 頁そのものは送らない（1 列・2 列で頁が飛ばないように）。
+ * ページそのものは送らない（1 列・2 列でページが飛ばないように）。
  */
 const scrollHexTo = (offset: number | undefined): void => {
   const cell = offset === undefined ? undefined : shown?.cells.get(offset)?.[0];
