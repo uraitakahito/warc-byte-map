@@ -36,7 +36,7 @@ export const skipBlanks = (bytes: Uint8Array, span: Span): number => {
 /**
  * 範囲の bytes を、1 octet を 1 文字（U+0000〜U+00FF）にして文字列にする。
  *
- * 欄の名前・Content-Length・版のように、ASCII で決まる物を読むため。表示のための
+ * 欄の名前・Content-Length・バージョンのように、ASCII で決まる物を読むため。表示のための
  * 文字の変換（UTF-8）は viewer がする。読み手は TextDecoder（ES の外）に頼らない。
  */
 export const latin1 = (bytes: Uint8Array, span: Span): string => {

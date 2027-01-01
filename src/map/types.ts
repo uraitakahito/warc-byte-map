@@ -7,7 +7,7 @@
  */
 import type { Span } from "./span.ts";
 
-/** 版の行（`WARC/1.1` と改行）。 */
+/** バージョンの行（`WARC/1.1` と改行）。 */
 export interface VersionLine {
   readonly line: Span;
   /** `WARC/1.1` の部分。改行は含まない。 */
@@ -52,7 +52,7 @@ export interface UnreadableLine {
 export type HeaderLine = FieldMap | UnreadableLine;
 
 export type ProblemCode =
-  /** 版の行（`WARC/<版>`）で始まらない。そこから file の終わりまでを rest にする。 */
+  /** バージョンの行（`WARC/<バージョン>`）で始まらない。そこから file の終わりまでを rest にする。 */
   | "no-version-line"
   /** header を閉じる空行が無いまま、file が終わった。その record の頭から rest にする。 */
   | "no-blank-line"

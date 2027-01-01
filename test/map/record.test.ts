@@ -30,7 +30,7 @@ describe("mapWarc: 正しい WARC", () => {
     ]);
   });
 
-  it("WARC/1.0 の版の行も、そのままの範囲で返す", () => {
+  it("WARC/1.0 のバージョンの行も、そのままの範囲で返す", () => {
     const built = buildWarc(replaced(0, { version: "WARC/1.0" }));
     const map = mapWarc(built.bytes);
     expect(withoutProblems(map.records)).toEqual(built.records);
@@ -181,7 +181,7 @@ describe("mapWarc: Content-Length と区切り", () => {
 });
 
 describe("mapWarc: record として読めない bytes", () => {
-  it("file の頭が版の行でなければ、全部を rest にして、no-version-line を言う", () => {
+  it("file の頭がバージョンの行でなければ、全部を rest にして、no-version-line を言う", () => {
     const bytes = new TextEncoder().encode("HTTP/1.1 200 OK\r\n\r\n");
     expect(mapWarc(bytes)).toEqual({
       records: [],
@@ -190,7 +190,7 @@ describe("mapWarc: record として読めない bytes", () => {
     });
   });
 
-  it("WARC/ で始まっても版の行の形でなければ、そこから先を rest にする", () => {
+  it("WARC/ で始まってもバージョンの行の形でなければ、そこから先を rest にする", () => {
     const built = buildWarc(minimalRecords.slice(0, 2), "WARC/one\r\nWARC-Type: resource\r\n\r\n");
     const map = mapWarc(built.bytes);
     expect(withoutProblems(map.records)).toEqual(built.records);

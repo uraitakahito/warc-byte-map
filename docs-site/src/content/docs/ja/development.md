@@ -51,7 +51,7 @@ Vite のサーバ（`site:dev` と `site:preview`）は `.gz` のファイルに
 
 ## 公開
 
-サイトの公開は、版のタグの push で行います。`main` の commit に打つ注釈タグ `vX.Y.Z` です。push すると `.github/workflows/pages.yml` が viewer とドキュメントを 1 つの artifact に build して配信します。`main` への merge では公開されません。環境 `github-pages` も `v*` のタグからの deploy だけを受け付けます。
+サイトの公開は、バージョンのタグの push で行います。`main` の commit に打つ注釈タグ `vX.Y.Z` です。push すると `.github/workflows/pages.yml` が viewer とドキュメントを 1 つの artifact に build して配信します。`main` への merge では公開されません。環境 `github-pages` も `v*` のタグからの deploy だけを受け付けます。
 
 同じタグをもう一度公開するには、次のようにします。
 
