@@ -45,15 +45,15 @@ export const TERMS: Record<PartKind, Term> = {
   },
   header: {
     label: { ja: "WARC record header", en: "WARC record header" },
-    note: { ja: "版の行と欄の行の並び。空行で閉じる。", en: "The version line and the field lines, closed by an empty line." },
+    note: { ja: "バージョンの行と欄の行の並び。空行で閉じる。", en: "The version line and the field lines, closed by an empty line." },
     section: { number: "3.1.4", anchor: "warc-record-header" },
   },
   version: {
-    label: { ja: "版の行", en: "Version line" },
-    note: { ja: "record の頭。WARC/ と版の番号。", en: "The start of a record: WARC/ and a version number." },
+    label: { ja: "バージョンの行", en: "Version line" },
+    note: { ja: "record の頭。WARC/ とバージョンの番号。", en: "The start of a record: WARC/ and a version number." },
     section: MODEL,
   },
-  "version-text": { label: { ja: "版", en: "Version" }, section: MODEL },
+  "version-text": { label: { ja: "バージョン", en: "Version" }, section: MODEL },
   "line-end": {
     label: { ja: "改行", en: "Line end" },
     note: { ja: "CR LF（0D 0A）。LF だけなら 1 octet で、仕様の形ではない。", en: "CR LF (0D 0A). A bare LF is one octet and not the specified form." },
@@ -163,7 +163,7 @@ export const FIELD_SECTIONS: Readonly<Record<string, Section>> = {
 };
 
 export const PROBLEMS: Record<ProblemCode, Record<Lang, string>> = {
-  "no-version-line": { ja: "版の行（WARC/<版>）で始まらないので、ここから先は record として読めない。", en: "Does not start with a version line (WARC/<version>), so the rest cannot be read as records." },
+  "no-version-line": { ja: "バージョンの行（WARC/<バージョン>）で始まらないので、ここから先は record として読めない。", en: "Does not start with a version line (WARC/<version>), so the rest cannot be read as records." },
   "no-blank-line": { ja: "header を閉じる空行の前に file が終わった。", en: "The file ends before the empty line that closes the header." },
   "lf-line-ending": { ja: "CR LF でなく LF だけで終わる行がある（最初の 1 つを指す）。", en: "A line ends with a bare LF instead of CR LF (the first one is marked)." },
   "bad-field-line": { ja: "欄（名前: 値）として読めない行。", en: "A line that cannot be read as a field (name: value)." },

@@ -98,7 +98,7 @@ const mapRecord = (bytes: Uint8Array, header: Header, index: number): RecordMap 
 
 /**
  * bytes（圧縮していない WARC。.warc.gz は解いた後の流れ）を byte の地図にする。
- * 版の行で始まらない所や、header が閉じない所に来たら、そこから先を rest にして止める。
+ * バージョンの行で始まらない所や、header が閉じない所に来たら、そこから先を rest にして止める。
  */
 export const mapWarc = (bytes: Uint8Array): WarcMap => {
   const records: RecordMap[] = [];

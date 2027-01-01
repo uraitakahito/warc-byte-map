@@ -12,7 +12,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    # 版が枯れてから PR にする（supply-chain 対策）。security の更新には効かない
+    # バージョンが枯れてから PR にする（supply-chain 対策）。security の更新には効かない
     cooldown:
       default-days: 3
       semver-major-days: 7
@@ -22,7 +22,7 @@ updates:
     ignore:
       # typescript は major を上げない。typescript-eslint の peer が TS 7 を含まず
       # （2026-11-05 の 8.72.1 で `>=4.8.4 <6.1.0`）、上げると lint が必ず落ちる。
-      # 対応版が出たら、この entry を消す。確かめ方:
+      # 対応したバージョンが出たら、この entry を消す。確かめ方:
       #   npm view typescript-eslint@latest peerDependencies.typescript
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]

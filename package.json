@@ -3,7 +3,7 @@
     "Discussion on how to write comments in package.json:",
     "https://stackoverflow.com/questions/14221579/how-do-i-add-comments-to-package-json-for-npm-install",
     "",
-    "version はリリースの版 (タグ vX.Y.Z の v を除いた物)。題が `release: vX.Y.Z — 要約` の PR で上げ、",
+    "version はリリースのバージョン (タグ vX.Y.Z の v を除いた物)。題が `release: vX.Y.Z — 要約` の PR で上げ、",
     "merge の commit にタグを打つ。`.github/workflows/release-version.yml` が、その PR の題と version を比べる。",
     "Pages はそのタグの push で出る（`.github/workflows/pages.yml`）。",
     "private: npm には出さない。読み手（src/map/）を別の repo から使う日が来たら、そのとき決める。",

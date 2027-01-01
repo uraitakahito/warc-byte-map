@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # setup-node の `cache: pnpm` が store の場所を pnpm に聞くので、その前に置く。
-      # pnpm の版は package.json の packageManager から読む。
+      # pnpm のバージョンは package.json の packageManager から読む。
       - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
@@ -40,7 +40,7 @@ jobs:
       - name: Tests
         run: pnpm test
 
-      # viewer と docs が建つことと、docs のリンクも PR で確かめる。Pages に出すのは版のタグの
+      # viewer と docs が建つことと、docs のリンクも PR で確かめる。Pages に出すのはバージョンのタグの
       # push のときだけ（pages.yml）。
       - name: Build and check the site
         run: pnpm run site:check

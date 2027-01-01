@@ -1,5 +1,5 @@
 /**
- * record の header（版の行・欄の行・header を閉じる空行）を、位置つきで読む。
+ * record の header（バージョンの行・欄の行・header を閉じる空行）を、位置つきで読む。
  *
  * WARC 1.1 の §4 の形:
  *
@@ -17,11 +17,11 @@ import { COLON, CR, LF, ascii, isBlank, latin1, skipBlanks, startsWithAt } from 
 import { spanLength, type Span } from "./span.ts";
 import type { FieldMap, FoldedLine, HeaderLine, Problem, VersionLine } from "./types.ts";
 
-/** record の頭。版の行はこれで始まる。 */
+/** record の頭。バージョンの行はこれで始まる。 */
 export const RECORD_HEAD = ascii("WARC/");
 
 const VERSION = /^WARC\/\d+\.\d+$/;
-/** 版の行の長さの上限の目安。これより長い行は、文字にして確かめるまでもなく版の行でない。 */
+/** バージョンの行の長さの上限の目安。これより長い行は、文字にして確かめるまでもなくバージョンの行でない。 */
 const VERSION_MAX = 32;
 
 /** RFC 7230 の tchar。欄の名前に許される文字。 */
@@ -136,7 +136,7 @@ export type HeaderResult =
   | { readonly ok: false; readonly problem: Problem };
 
 /**
- * start から header を読む。版の行で始まらない・空行の前に file が終わる、のどちらかなら
+ * start から header を読む。バージョンの行で始まらない・空行の前に file が終わる、のどちらかなら
  * 読めない（ok: false）。
  */
 export const readHeader = (bytes: Uint8Array, start: number): HeaderResult => {
