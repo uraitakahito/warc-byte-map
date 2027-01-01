@@ -19,7 +19,7 @@
     "check:spec-anchors は fork の公開のページを読むので、check にも CI にも入れない（手元で回す）。"
   ],
   "name": "warc-byte-map",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "description": "Show which bytes of a WARC file each term of the WARC 1.1 specification refers to.",
   "type": "module",
